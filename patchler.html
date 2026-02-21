@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rütbeler — Reapers of Hell MC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-bg {
+      position: fixed; inset: 0; z-index: -1;
+      background-image: url('assets/images/toplufoto.png');
+      background-size: cover; background-position: center; background-attachment: fixed;
+      filter: brightness(0.08) saturate(0.3);
+    }
+    .page-header { position: relative; padding: 160px 48px 80px; overflow: hidden; z-index: 1; }
+    .page-header-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(120,0,0,0.2) 0%, transparent 70%), rgba(5,5,5,0.5); }
+    .page-header-line { position: absolute; bottom: 0; left: 48px; right: 48px; height: 1px; background: linear-gradient(90deg, var(--red-neon), transparent); box-shadow: 0 0 10px var(--red-glow); }
+    .page-header-content { position: relative; z-index: 2; }
+    .page-eyebrow { font-size: 0.65rem; letter-spacing: 6px; color: var(--red); text-transform: uppercase; margin-bottom: 16px; display: block; }
+    .page-title { font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(3rem, 8vw, 7rem); color: var(--white); line-height: 0.95; letter-spacing: -1px; display: block; }
+    .page-title span { color: var(--red-neon); text-shadow: 0 0 30px var(--red-glow); }
+
+    /* RANK GRID */
+    .rank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .rank-card {
+      background: rgba(17,17,17,0.92);
+      border: 1px solid rgba(204,0,0,0.08);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .rank-card:hover {
+      border-color: rgba(204,0,0,0.4);
+      background: rgba(26,26,26,0.95);
+    }
+
+    .rank-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red-neon), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .rank-card:hover::after { transform: scaleX(1); }
+
+    .rank-tier {
+      position: absolute;
+      top: 20px; right: 20px;
+      font-family: 'Cinzel', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(204,0,0,0.05);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .rank-label {
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      color: var(--red-dim);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .rank-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2rem;
+      color: var(--white);
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+
+    .rank-title span { color: var(--red-neon); }
+
+    .rank-en {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      color: #444;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .rank-divider {
+      width: 40px; height: 1px;
+      background: linear-gradient(90deg, var(--red-neon), transparent);
+      margin-bottom: 20px;
+    }
+
+    .rank-desc {
+      font-size: 0.82rem;
+      line-height: 2;
+      color: #6a6a6a;
+      margin-bottom: 20px;
+    }
+
+    .rank-desc strong { color: var(--text); }
+
+    .rank-duties {
+      border-top: 1px solid rgba(255,255,255,0.04);
+      padding-top: 18px;
+    }
+
+    .rank-duties-title {
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--red-dim);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .rank-duty {
+      font-size: 0.75rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 8px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .rank-duty::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--red-dim);
+    }
+
+    /* TERFI YOL HARİTASI */
+    .promo-section {
+      background: rgba(17,17,17,0.85);
+      border-top: 1px solid rgba(204,0,0,0.15);
+      border-bottom: 1px solid rgba(204,0,0,0.15);
+      backdrop-filter: blur(2px);
+      padding: 80px 48px;
+    }
+
+    .promo-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .promo-step {
+      text-align: center;
+      padding: 20px 24px;
+      position: relative;
+    }
+
+    .promo-step-box {
+      background: rgba(26,26,26,0.9);
+      border: 1px solid rgba(204,0,0,0.15);
+      padding: 20px 24px;
+      min-width: 140px;
+      transition: border-color 0.3s;
+    }
+
+    .promo-step-box:hover { border-color: rgba(204,0,0,0.5); }
+
+    .promo-step-num {
+      font-size: 0.55rem;
+      letter-spacing: 3px;
+      color: var(--red-dim);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .promo-step-name {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.2rem;
+      color: var(--white);
+      letter-spacing: 2px;
+    }
+
+    .promo-arrow {
+      font-size: 1.2rem;
+      color: var(--red-dim);
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+
+    .promo-note {
+      max-width: 700px;
+      margin: 48px auto 0;
+      padding: 24px 28px;
+      border-left: 2px solid var(--red-dim);
+      background: rgba(204,0,0,0.03);
+    }
+
+    .promo-note-title {
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      color: var(--red-dim);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .promo-note p {
+      font-size: 0.8rem;
+      line-height: 2;
+      color: #666;
+    }
+
+    .promo-note p + p { margin-top: 10px; }
+
+    @media (max-width: 768px) {
+      .page-header { padding: 120px 24px 60px; }
+      .promo-section { padding: 60px 24px; }
+      .promo-flow { flex-direction: column; gap: 8px; }
+      .promo-arrow { transform: rotate(90deg); }
+    }
+  
+    /* ── DISCORD BUTONU ── */
+    .discord-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(88,101,242,0.12);
+      border: 1px solid rgba(88,101,242,0.3);
+      color: #7289da;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 8px 16px; cursor: pointer;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+    .discord-btn:hover {
+      background: rgba(88,101,242,0.28);
+      border-color: #7289da;
+      box-shadow: 0 0 16px rgba(88,101,242,0.3);
+      color: #fff;
+    }
+    /* ── DISCORD MODAL ── */
+    .discord-modal {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(0,0,0,0.93);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .discord-modal.open { opacity: 1; pointer-events: all; }
+    .discord-modal-box {
+      background: #0d0d0d;
+      border: 1px solid rgba(204,0,0,0.25);
+      padding: 48px 40px;
+      max-width: 420px; width: 90%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 0 60px rgba(204,0,0,0.12);
+    }
+    .discord-modal-box::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #cc0000, transparent);
+      box-shadow: 0 0 10px rgba(204,0,0,0.6);
+    }
+    .discord-modal-close {
+      position: absolute; top: 12px; right: 14px;
+      background: none; border: none;
+      color: #444; font-size: 1rem; cursor: pointer;
+      transition: color 0.3s;
+    }
+    .discord-modal-close:hover { color: #cc0000; }
+    .discord-modal-question {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      font-weight: 700; color: #f0eded;
+      letter-spacing: 2px; line-height: 1.5;
+      margin-bottom: 28px;
+    }
+    .discord-modal-logo {
+      margin: 0 auto 28px;
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 2px solid rgba(204,0,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(204,0,0,0.2);
+    }
+    .discord-modal-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .discord-logo-fallback {
+      display: none;
+      font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 900;
+      color: #cc0000; text-shadow: 0 0 20px rgba(204,0,0,0.6);
+    }
+    .discord-modal-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(88,101,242,0.12);
+      border: 1px solid rgba(88,101,242,0.4);
+      color: #7289da;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 2px;
+      padding: 14px 28px; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .discord-modal-link:hover {
+      background: rgba(88,101,242,0.28);
+      border-color: #7289da; color: #fff;
+      box-shadow: 0 0 20px rgba(88,101,242,0.3);
+    }
+    /* ── NAV LOGO IMG ── */
+    .nav-logo-img {
+      height: 38px; width: auto; object-fit: contain; display: block;
+      filter: drop-shadow(0 0 8px rgba(204,0,0,0.45));
+      transition: filter 0.3s;
+    }
+    .nav-logo:hover .nav-logo-img { filter: drop-shadow(0 0 18px rgba(204,0,0,0.8)); }
+    .nav-logo-text {
+      font-family: 'Bebas Neue', cursive; font-size: 1.6rem; color: #ff1a1a;
+      letter-spacing: 4px;
+      text-shadow: 0 0 20px rgba(204,0,0,0.6), 0 0 40px rgba(204,0,0,0.6);
+      text-decoration: none;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="page-bg"></div>
+<!-- DISCORD MODAL -->
+<div class="discord-modal" id="discordModal">
+  <div class="discord-modal-box">
+    <button class="discord-modal-close" id="discordModalClose">&#10005;</button>
+    <p class="discord-modal-question">Kendine o kadar&nbsp;m&#305; g&uuml;veniyorsun?</p>
+    <div class="discord-modal-logo">
+      <img src="assets/images/logo.png" alt="Reapers of Hell MC"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="discord-logo-fallback">ROH</div>
+    </div>
+    <a href="https://discord.gg/4Ta4mG7s3e" target="_blank" class="discord-modal-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      discord.gg/4Ta4mG7s3e
+    </a>
+  </div>
+</div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <a class="nav-logo" href="index.html"><img src="assets/images/logo.png" alt="ROH MC" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text" style="display:none">ROH·MC</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Ana Sayfa</a></li>
+    <li><a href="hikaye.html">Hikaye</a></li>
+    <li><a href="uyeler.html">Üyeler</a></li>
+    <li><a href="patchler.html">Patchler</a></li>
+    <li><a href="galeri.html">Galeri</a></li>
+  </ul>
+  <button class="discord-btn" id="discordBtn" title="Discord Sunucusu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+    <span>Discord</span>
+  </button>
+  <div class="nav-burger"><span></span><span></span><span></span></div>
+</nav>
+
+<header class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-line"></div>
+  <div class="page-header-content">
+    <span class="page-eyebrow">// Unvanlar ve Görevler</span>
+    <h1 class="page-title">RÜTBE<span>LER</span></h1>
+  </div>
+</header>
+
+<!-- RÜTBE KARTLARI -->
+<section style="position:relative;z-index:1;padding:80px 48px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="reveal" style="margin-bottom:48px;">
+      <span class="section-label">// Hiyerarsi ve Görev Tanimlari</span>
+      <h2 class="section-title">RANK <span>SİSTEMİ</span></h2>
+    </div>
+  </div>
+
+  <div class="rank-grid">
+
+    <div class="rank-card reveal delay-1">
+      <span class="rank-tier">01</span>
+      <span class="rank-label">// En Yüksek Rütbe</span>
+      <h3 class="rank-title">PRESI<span>DENT</span></h3>
+      <div class="rank-en">President / Baskan</div>
+      <div class="rank-divider"></div>
+      <p class="rank-desc">
+        Kulübün <strong>mutlak ve tek lideridir.</strong> Tüm kararlar onun onayından geçer. 
+        Hem iç örgütlenmeyi hem de dış ilişkileri yönetir. 
+        Diğer MC'lerle, gruplarla ve organize yapılarla görüşme yetkisi yalnızca ona aittir.
+      </p>
+      <div class="rank-duties">
+        <div class="rank-duties-title">// Sorumluluklar</div>
+        <div class="rank-duty">Kulüp stratejisini belirler, operasyon kararlarını onaylar</div>
+        <div class="rank-duty">Yeni üye alımı ve terfileri kesin olarak karara bağlar</div>
+        <div class="rank-duty">Dış tehdit ve ilişkileri yönetir</div>
+        <div class="rank-duty">Kulüp güvenliğini ve iç dengeyi korur</div>
+      </div>
+    </div>
+
+    <div class="rank-card reveal delay-2">
+      <span class="rank-tier">02</span>
+      <span class="rank-label">// İkinci Rütbe</span>
+      <h3 class="rank-title">VICE <span>PRESIDENT</span></h3>
+      <div class="rank-en">VP / Baskan Yardimcisi</div>
+      <div class="rank-divider"></div>
+      <p class="rank-desc">
+        President'ın <strong>sağ koludur.</strong> Yokluğunda kulübün tüm sorumluluğunu üstlenir. 
+        Operasyon koordinasyonunu yönetir, üyeler arası iletişimi sağlar.
+      </p>
+      <div class="rank-duties">
+        <div class="rank-duties-title">// Sorumluluklar</div>
+        <div class="rank-duty">President yoksa tüm kararlar VP'ye aittir</div>
+        <div class="rank-duty">Operasyonların sahadaki koordinasyonunu yönetir</div>
+        <div class="rank-duty">Üyeler arası anlaşmazlıkları ilk kademede çözer</div>
+        <div class="rank-duty">Prospect takibini ve değerlendirmeyi yürütür</div>
+      </div>
+    </div>
+
+    <div class="rank-card reveal delay-3">
+      <span class="rank-tier">03</span>
+      <span class="rank-label">// Güvenlik Rütbesi</span>
+      <h3 class="rank-title">SGT. AT <span>ARMS</span></h3>
+      <div class="rank-en">Sergeant at Arms / Silah Subayı</div>
+      <div class="rank-divider"></div>
+      <p class="rank-desc">
+        Kulübün <strong>iç güvenliğinden ve disiplinden</strong> sorumludur. 
+        Toplantı düzenini sağlar, teçhizat durumunu takip eder, kulübe yönelik dış tehditlere karşı ilk savunma hattıdır.
+      </p>
+      <div class="rank-duties">
+        <div class="rank-duties-title">// Sorumluluklar</div>
+        <div class="rank-duty">Toplantı ve etkinliklerde güvenliği sağlar</div>
+        <div class="rank-duty">Kural ihlallerini tespit eder ve raporlar</div>
+        <div class="rank-duty">Dış saldırı veya tehdit durumunda ekibi organize eder</div>
+        <div class="rank-duty">Araç ve ekipman envanterini yönetir</div>
+      </div>
+    </div>
+
+    <div class="rank-card reveal delay-1">
+      <span class="rank-tier">04</span>
+      <span class="rank-label">// Sürüş Rütbesi</span>
+      <h3 class="rank-title">ROAD <span>CAPTAIN</span></h3>
+      <div class="rank-en">Yol Kaptanı</div>
+      <div class="rank-divider"></div>
+      <p class="rank-desc">
+        Tüm <strong>konvoy ve sürüş operasyonlarının</strong> liderliğini üstlenir. 
+        Güzergah planlaması yapar, sürüş disiplinini sağlar ve ekibi yolda organize eder.
+      </p>
+      <div class="rank-duties">
+        <div class="rank-duties-title">// Sorumluluklar</div>
+        <div class="rank-duty">Konvoy güzergahını planlar ve liderlik eder</div>
+        <div class="rank-duty">Sürüş kurallarına uyumu denetler</div>
+        <div class="rank-duty">Saha içi harekat koordinasyonunu yönetir</div>
+      </div>
+    </div>
+
+    <div class="rank-card reveal delay-2">
+      <span class="rank-tier">05</span>
+      <span class="rank-label">// Çekirdek Kadro</span>
+      <h3 class="rank-title">TAM <span>ÜYE</span></h3>
+      <div class="rank-en">Member / Full Patch</div>
+      <div class="rank-divider"></div>
+      <p class="rank-desc">
+        Prospect sürecini başarıyla tamamlamış, <strong>tam üyelik hakkı</strong> kazanmış kadrodur. 
+        Oy hakkına sahiptir, toplantılara katılabilir ve kulüp işlerinde söz hakkı vardır.
+      </p>
+      <div class="rank-duties">
+        <div class="rank-duties-title">// Sorumluluklar</div>
+        <div class="rank-duty">Operasyonlara aktif katılım</div>
+        <div class="rank-duty">Prospect süreçlerinde rehberlik</div>
+        <div class="rank-duty">Haftada minimum bir kez aktif olmak</div>
+      </div>
+    </div>
+
+    <div class="rank-card reveal delay-3" style="opacity:0.6;">
+      <span class="rank-tier">00</span>
+      <span class="rank-label">// Adaylık Asamasi</span>
+      <h3 class="rank-title" style="color:#555;">PROS<span style="color:#444;">PECT</span></h3>
+      <div class="rank-en" style="color:#333;">Aday Üye</div>
+      <div class="rank-divider" style="background:linear-gradient(90deg,#333,transparent);box-shadow:none;"></div>
+      <p class="rank-desc" style="color:#3a3a3a;">
+        Henüz tam üyelik hakkı kazanılmamıştır. Kulüp kültürünü öğrenir, 
+        sadakat ve yetenek testinden geçer. Patch taşıma hakkı yoktur.
+      </p>
+      <div class="rank-duties">
+        <div class="rank-duties-title" style="color:#2a2a2a;">// Gereksinimler</div>
+        <div class="rank-duty" style="color:#333;">Minimum 2 hafta aktif olma zorunluluğu</div>
+        <div class="rank-duty" style="color:#333;">En az 3 operasyona katılım</div>
+        <div class="rank-duty" style="color:#333;">Sponsor üye şartı</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TERFİ YOL HARİTASI -->
+<div class="promo-section">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="reveal" style="margin-bottom:48px;">
+      <span class="section-label">// Kariyer Yolu</span>
+      <h2 class="section-title">TERFİ <span>SİSTEMİ</span></h2>
+    </div>
+
+    <div class="promo-flow reveal">
+      <div class="promo-step">
+        <div class="promo-step-box">
+          <div class="promo-step-num">// Giris</div>
+          <div class="promo-step-name">PROSPECT</div>
+        </div>
+      </div>
+      <div class="promo-arrow">&rarr;</div>
+      <div class="promo-step">
+        <div class="promo-step-box">
+          <div class="promo-step-num">// Oylama</div>
+          <div class="promo-step-name">TAM ÜYE</div>
+        </div>
+      </div>
+      <div class="promo-arrow">&rarr;</div>
+      <div class="promo-step">
+        <div class="promo-step-box" style="border-color:rgba(204,0,0,0.3);">
+          <div class="promo-step-num">// Atama</div>
+          <div class="promo-step-name" style="color:var(--red-neon);">ROAD CAPTAIN</div>
+        </div>
+      </div>
+      <div class="promo-arrow">&rarr;</div>
+      <div class="promo-step">
+        <div class="promo-step-box" style="border-color:rgba(204,0,0,0.3);">
+          <div class="promo-step-num">// Atama</div>
+          <div class="promo-step-name" style="color:var(--red-neon);">SGT. AT ARMS</div>
+        </div>
+      </div>
+      <div class="promo-arrow">&rarr;</div>
+      <div class="promo-step">
+        <div class="promo-step-box" style="border-color:rgba(204,0,0,0.5);">
+          <div class="promo-step-num">// Seçim</div>
+          <div class="promo-step-name" style="color:var(--red-neon);">VP / PRESIDENT</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-note reveal">
+      <div class="promo-note-title">// Prospect'ten Çikis Kosullari</div>
+      <p>Prospect süreci en az <strong>2 hafta</strong> sürer. Bu sürede adayın aktif olması, en az <strong>3 operasyona</strong> katılması ve bir <strong>sponsor üye</strong> tarafından desteklenmesi gerekmektedir.</p>
+      <p>Süreç sonunda mevcut tam üyeler oylama yapar. Çoğunluk onayı ile prospect, tam üye statüsüne yükselir ve patch hakkı kazanır.</p>
+    </div>
+
+    <div class="promo-note reveal" style="margin-top:16px;">
+      <div class="promo-note-title">// Member'dan Üst Ranka Terfi</div>
+      <p>Tam üyeler, Road Captain ve Sgt. at Arms pozisyonlarına <strong>President'ın atamasıyla</strong> yükselebilir. Bu atamalar liyakata, aktifliğe ve güvenilirliğe göre yapılır. Herhangi bir üye doğrudan VP veya President pozisyonuna talip olamaz; bu pozisyonlar yalnızca kulüp içi değerlendirme ve olaganüstü durumlarda doldurulur.</p>
+    </div>
+  </div>
+</div>
+
+<div class="manifesto-strip reveal">
+  <p class="strip-text">"PATCH KAZANILIR &mdash; VERİLMEZ"</p>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <a class="footer-logo" href="index.html">REAPERS OF HELL</a>
+    <div class="footer-text">&copy; 2026 Reapers of Hell MC &mdash; FiveM RP<br/>Bu bir roleplay sitesidir.</div>
+  </div>
+</footer>
+
+<script src="js/main.js">
+  // DISCORD MODAL
+  (function(){
+    var btn = document.getElementById('discordBtn');
+    var modal = document.getElementById('discordModal');
+    var closeBtn = document.getElementById('discordModalClose');
+    if(!btn||!modal) return;
+    btn.addEventListener('click', function(){ modal.classList.add('open'); });
+    closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); });
+    modal.addEventListener('click', function(e){ if(e.target===modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') modal.classList.remove('open'); });
+  })();
+
+</script>
+</body>
+</html>

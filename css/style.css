@@ -1,0 +1,595 @@
+/* ============================================
+   REAPERS OF HELL MC — Global Stylesheet
+   ============================================ */
+
+:root {
+  --red: #cc0000;
+  --red-neon: #ff1a1a;
+  --red-glow: rgba(204,0,0,0.6);
+  --red-dim: #7a0000;
+  --black: #050505;
+  --dark: #0d0d0d;
+  --dark2: #111111;
+  --gray: #1a1a1a;
+  --gray2: #222222;
+  --text: #c8c8c8;
+  --text-dim: #666;
+  --white: #f0eded;
+  --font-display: 'Bebas Neue', cursive;
+  --font-serif: 'Cinzel', serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+/* RESET */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--font-mono);
+  cursor: crosshair;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.35;
+}
+
+/* PARTICLES CANVAS */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 48px;
+  background: linear-gradient(180deg, rgba(5,5,5,0.98) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(204,0,0,0.15);
+  transition: background 0.3s;
+}
+
+nav.scrolled {
+  background: rgba(5,5,5,0.97);
+  border-bottom-color: rgba(204,0,0,0.3);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--red-neon);
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px var(--red-glow), 0 0 40px var(--red-glow);
+  text-decoration: none;
+  transition: text-shadow 0.3s;
+}
+
+.nav-logo:hover {
+  text-shadow: 0 0 30px var(--red-glow), 0 0 60px var(--red-glow);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--red-neon);
+  box-shadow: 0 0 8px var(--red-glow);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--red-neon);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--red-neon);
+  transition: all 0.3s;
+}
+
+/* ============================================
+   PAGE HEADER (inner pages)
+   ============================================ */
+.page-header {
+  position: relative;
+  padding: 160px 48px 80px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.page-header-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(120,0,0,0.2) 0%, transparent 70%),
+    var(--black);
+}
+
+.page-header-line {
+  position: absolute;
+  bottom: 0; left: 48px; right: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--red-neon), transparent);
+  box-shadow: 0 0 10px var(--red-glow);
+}
+
+.page-header-content {
+  position: relative;
+  z-index: 2;
+}
+
+.page-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 6px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 7rem);
+  color: var(--white);
+  line-height: 0.95;
+  letter-spacing: -1px;
+}
+
+.page-title span {
+  color: var(--red-neon);
+  text-shadow: 0 0 30px var(--red-glow);
+}
+
+/* ============================================
+   COMMON SECTION STYLES
+   ============================================ */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.section-pad {
+  padding: 80px 48px;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 6px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  color: var(--white);
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 48px;
+}
+
+.section-title span { color: var(--red-neon); }
+
+.divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red-neon), transparent);
+  box-shadow: 0 0 10px var(--red-glow);
+  margin: 20px 0;
+}
+
+.divider.center { margin: 20px auto; }
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 32px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+  outline: none;
+}
+
+.btn-red {
+  background: var(--red);
+  color: #000;
+}
+
+.btn-red::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red-neon);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+  z-index: -1;
+}
+
+.btn-red:hover {
+  box-shadow: 0 0 20px var(--red-glow), 0 0 40px var(--red-glow);
+  color: #000;
+}
+
+.btn-red:hover::before { transform: scaleX(1); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--red-neon);
+  border: 1px solid var(--red);
+}
+
+.btn-outline:hover {
+  background: var(--red);
+  color: #000;
+  box-shadow: 0 0 20px var(--red-glow);
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.card {
+  background: var(--dark2);
+  border: 1px solid rgba(204,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+
+.card:hover {
+  border-color: rgba(204,0,0,0.35);
+  background: var(--gray);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red-neon), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+
+.card:hover::after { transform: scaleX(1); }
+
+.card-left-bar {
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s;
+}
+
+.card:hover .card-left-bar { transform: scaleY(1); }
+
+/* ============================================
+   TAGS & BADGES
+   ============================================ */
+.tag {
+  display: inline-block;
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  color: var(--red-neon);
+  border: 1px solid var(--red-dim);
+  padding: 3px 8px;
+  text-transform: uppercase;
+}
+
+.tag-filled {
+  background: var(--red);
+  color: #000;
+  border-color: var(--red);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.badge-president { background: #8b0000; color: #fff; }
+.badge-vp { background: #660000; color: #ddd; }
+.badge-sgt { background: #440000; color: #ccc; }
+.badge-member { background: #1a1a1a; color: #888; border: 1px solid #333; }
+.badge-prospect { background: #111; color: #555; border: 1px solid #222; }
+
+/* ============================================
+   MANIFESTO STRIP
+   ============================================ */
+.manifesto-strip {
+  background: var(--red);
+  padding: 32px 48px;
+  overflow: hidden;
+  position: relative;
+}
+
+.manifesto-strip::before {
+  content: 'REAPERS OF HELL MC • REAPERS OF HELL MC • REAPERS OF HELL MC • REAPERS OF HELL MC • ';
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 6px;
+  color: rgba(0,0,0,0.2);
+  white-space: nowrap;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: marquee 20s linear infinite;
+}
+
+.manifesto-strip .strip-text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-size: clamp(0.9rem, 2vw, 1.4rem);
+  color: #000;
+  letter-spacing: 4px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  background: var(--dark2);
+  border-top: 1px solid rgba(204,0,0,0.2);
+  padding: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--red-neon);
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px var(--red-glow);
+  text-decoration: none;
+}
+
+.footer-text {
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  color: #333;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-links a {
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: #444;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--red-neon); }
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes marquee {
+  from { transform: translateY(-50%) translateX(0); }
+  to { transform: translateY(-50%) translateX(-50%); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.3; transform: scaleY(0.5); }
+}
+
+@keyframes glitch1 {
+  0%, 90%, 100% { transform: translate(0); opacity: 0; }
+  92% { transform: translate(-3px, 1px); opacity: 0.6; }
+  94% { transform: translate(3px, -1px); opacity: 0.6; }
+  96% { transform: translate(-2px, 2px); opacity: 0.6; }
+}
+
+@keyframes glitch2 {
+  0%, 88%, 100% { transform: translate(0); opacity: 0; }
+  90% { transform: translate(3px, -2px); opacity: 0.4; }
+  93% { transform: translate(-3px, 1px); opacity: 0.4; }
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 10px var(--red-glow); }
+  50% { box-shadow: 0 0 30px var(--red-glow), 0 0 60px var(--red-glow); }
+}
+
+@keyframes flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.8; }
+  97% { opacity: 1; }
+  98% { opacity: 0.6; }
+  99% { opacity: 1; }
+}
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* DELAY HELPERS */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+
+/* ============================================
+   MOBILE
+   ============================================ */
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  
+  .nav-links {
+    position: fixed;
+    top: 0; right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: rgba(5,5,5,0.98);
+    border-left: 1px solid rgba(204,0,0,0.3);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    transition: right 0.4s;
+  }
+
+  .nav-links.open { right: 0; }
+  .nav-links a { font-size: 1rem; letter-spacing: 4px; }
+  .nav-burger { display: flex; }
+
+  .page-header { padding: 120px 24px 60px; }
+  .section-pad { padding: 60px 24px; }
+  .container { padding: 0 24px; }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+}

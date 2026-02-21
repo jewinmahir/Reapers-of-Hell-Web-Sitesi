@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reapers of Hell MC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #cc0000;
+      --red-neon: #ff1a1a;
+      --red-glow: rgba(204,0,0,0.6);
+      --red-dim: #7a0000;
+      --black: #050505;
+      --dark2: #111111;
+      --gray: #1a1a1a;
+      --text: #c8c8c8;
+      --white: #f0eded;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--text); font-family: 'Share Tech Mono', monospace; cursor: crosshair; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--red); }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: linear-gradient(180deg, rgba(5,5,5,0.98) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(204,0,0,0.15);
+      transition: background 0.3s;
+    }
+    nav.scrolled { background: rgba(5,5,5,0.97); border-bottom-color: rgba(204,0,0,0.3); }
+    .nav-logo { font-family: 'Bebas Neue', cursive; font-size: 1.6rem; color: var(--red-neon); letter-spacing: 4px; text-shadow: 0 0 20px var(--red-glow), 0 0 40px var(--red-glow); text-decoration: none; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { color: var(--text); text-decoration: none; font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; position: relative; transition: color 0.3s; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--red-neon); box-shadow: 0 0 8px var(--red-glow); transition: width 0.3s; }
+    .nav-links a:hover { color: var(--red-neon); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-burger span { display: block; width: 24px; height: 2px; background: var(--red-neon); }
+
+    /* PARTICLES */
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; z-index: 1;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('assets/images/toplufoto.png');
+      background-size: cover; background-position: center;
+      filter: brightness(0.18) saturate(0.4);
+    }
+    .hero-bg-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(120,0,0,0.22) 0%, transparent 70%),
+                  linear-gradient(180deg, rgba(5,5,5,0.3) 0%, rgba(5,5,5,0.65) 100%);
+    }
+    .hero-scanlines {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 0 20px; }
+    .hero-eyebrow { font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; letter-spacing: 8px; color: var(--red); text-transform: uppercase; margin-bottom: 20px; opacity: 0; animation: fadeUp 0.8s 0.3s forwards; }
+    .hero-title { font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(4rem, 12vw, 11rem); line-height: 0.9; color: var(--white); text-transform: uppercase; letter-spacing: -2px; position: relative; opacity: 0; animation: fadeUp 0.8s 0.5s forwards; }
+    .hero-title .red-word { color: var(--red-neon); text-shadow: 0 0 30px var(--red-glow), 0 0 80px rgba(204,0,0,0.3); display: block; }
+    .hero-title .glitch { position: relative; }
+    .hero-title .glitch::before, .hero-title .glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; }
+    .hero-title .glitch::before { color: var(--red-neon); animation: glitch1 3s infinite; clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%); }
+    .hero-title .glitch::after { color: #00ffff; opacity: 0.1; animation: glitch2 3s infinite; clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); }
+    .hero-subtitle { font-family: 'Bebas Neue', cursive; font-size: clamp(1.2rem, 3vw, 2rem); letter-spacing: 10px; color: var(--text); margin-top: 16px; opacity: 0; animation: fadeUp 0.8s 0.7s forwards; }
+    .hero-divider { width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--red-neon), transparent); margin: 28px auto; box-shadow: 0 0 10px var(--red-glow); opacity: 0; animation: fadeUp 0.8s 0.9s forwards; }
+    .hero-slogan { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; letter-spacing: 4px; color: var(--red-dim); text-transform: uppercase; opacity: 0; animation: fadeUp 0.8s 1.1s forwards; }
+
+    /* SCROLL INDICATOR — TAM ORTADA */
+    .hero-scroll {
+      position: absolute; bottom: 36px;
+      left: 0; right: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      z-index: 2; opacity: 0; animation: fadeUp 0.8s 1.5s forwards;
+    }
+    .hero-scroll span { font-size: 0.6rem; letter-spacing: 4px; color: var(--red-dim); text-transform: uppercase; }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(180deg, var(--red-neon), transparent); animation: scrollPulse 2s infinite; }
+
+    /* SECTIONS */
+    section { position: relative; z-index: 1; padding: 100px 48px; }
+    .section-label { font-size: 0.65rem; letter-spacing: 6px; color: var(--red); text-transform: uppercase; margin-bottom: 12px; }
+    .section-title { font-family: 'Bebas Neue', cursive; font-size: clamp(2.5rem, 6vw, 5rem); color: var(--white); letter-spacing: 3px; line-height: 1; margin-bottom: 48px; }
+    .section-title span { color: var(--red-neon); }
+
+    /* ABOUT */
+    .about-strip {
+      background: var(--dark2);
+      border-top: 1px solid rgba(204,0,0,0.2); border-bottom: 1px solid rgba(204,0,0,0.2);
+      padding: 80px 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+      position: relative; z-index: 1;
+    }
+    .about-text p { font-size: 0.85rem; line-height: 2; color: #888; margin-bottom: 16px; }
+    .about-text p strong { color: var(--red-neon); }
+    .about-ooc { margin-top: 24px; padding: 18px 20px; border-left: 2px solid var(--red-dim); background: rgba(204,0,0,0.04); }
+    .about-ooc-label { font-size: 0.58rem; letter-spacing: 4px; color: var(--red-dim); text-transform: uppercase; margin-bottom: 8px; display: block; }
+    .about-ooc p { font-size: 0.78rem; line-height: 1.9; color: #666; margin-bottom: 0; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .stat-box { background: var(--gray); border: 1px solid rgba(204,0,0,0.1); padding: 28px 24px; position: relative; overflow: hidden; transition: border-color 0.3s; }
+    .stat-box::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--red); transform: scaleY(0); transform-origin: bottom; transition: transform 0.4s; }
+    .stat-box:hover::before { transform: scaleY(1); }
+    .stat-box:hover { border-color: rgba(204,0,0,0.4); }
+    .stat-num { font-family: 'Bebas Neue', cursive; font-size: 3rem; color: var(--red-neon); text-shadow: 0 0 20px var(--red-glow); display: block; }
+    .stat-label { font-size: 0.6rem; letter-spacing: 3px; color: #555; text-transform: uppercase; margin-top: 4px; }
+
+    /* NEWS */
+    .news-section { max-width: 1200px; margin: 0 auto; }
+    .news-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2px; }
+    .news-card { background: var(--dark2); border: 1px solid rgba(204,0,0,0.08); padding: 32px; position: relative; overflow: hidden; transition: border-color 0.3s, background 0.3s; cursor: pointer; }
+    .news-card:hover { border-color: rgba(204,0,0,0.4); background: var(--gray); }
+    .news-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--red-neon), transparent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+    .news-card:hover::after { transform: scaleX(1); }
+    .news-card.featured { grid-row: span 2; }
+    .news-tag { display: inline-block; font-size: 0.55rem; letter-spacing: 3px; color: var(--red-neon); border: 1px solid var(--red-dim); padding: 3px 8px; text-transform: uppercase; margin-bottom: 14px; }
+    .news-date { font-size: 0.6rem; color: #444; letter-spacing: 2px; margin-bottom: 10px; }
+    .news-title { font-family: 'Bebas Neue', cursive; font-size: 1.6rem; color: var(--white); letter-spacing: 2px; line-height: 1.2; margin-bottom: 12px; }
+    .news-card.featured .news-title { font-size: 2.2rem; }
+    .news-excerpt { font-size: 0.75rem; color: #555; line-height: 1.8; }
+    .news-read-more { display: inline-block; margin-top: 20px; font-size: 0.6rem; letter-spacing: 3px; color: var(--red); text-transform: uppercase; text-decoration: none; transition: color 0.3s; }
+    .news-read-more:hover { color: var(--red-neon); }
+
+    /* MANIFESTO */
+    .manifesto { background: var(--red); padding: 40px 48px; overflow: hidden; position: relative; z-index: 1; }
+    .manifesto::before { content: 'REAPERS OF HELL MC \2022  REAPERS OF HELL MC \2022  REAPERS OF HELL MC \2022  '; font-family: 'Bebas Neue', cursive; font-size: 1.2rem; letter-spacing: 6px; color: rgba(0,0,0,0.2); white-space: nowrap; position: absolute; top: 50%; transform: translateY(-50%); animation: marquee 20s linear infinite; }
+    .manifesto-content { position: relative; z-index: 1; text-align: center; }
+    .manifesto-content p { font-family: 'Cinzel', serif; font-size: clamp(1rem, 2.5vw, 1.6rem); color: #000; letter-spacing: 4px; font-weight: 700; }
+
+    /* FOOTER */
+    footer { background: var(--dark2); border-top: 1px solid rgba(204,0,0,0.2); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+    .footer-logo { font-family: 'Bebas Neue', cursive; font-size: 2rem; color: var(--red-neon); letter-spacing: 4px; text-shadow: 0 0 20px var(--red-glow); text-decoration: none; }
+    .footer-text { font-size: 0.65rem; letter-spacing: 2px; color: #333; text-align: center; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes glitch1 { 0%, 90%, 100% { transform: translate(0); opacity: 0; } 92% { transform: translate(-3px, 1px); opacity: 0.6; } 94% { transform: translate(3px, -1px); opacity: 0.6; } 96% { transform: translate(-2px, 2px); opacity: 0.6; } }
+    @keyframes glitch2 { 0%, 88%, 100% { transform: translate(0); opacity: 0; } 90% { transform: translate(3px, -2px); opacity: 0.4; } 93% { transform: translate(-3px, 1px); opacity: 0.4; } }
+    @keyframes scrollPulse { 0%, 100% { opacity: 1; transform: scaleY(1); } 50% { opacity: 0.3; transform: scaleY(0.5); } }
+    @keyframes marquee { from { transform: translateY(-50%) translateX(0); } to { transform: translateY(-50%) translateX(-50%); } }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s, transform 0.8s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { position: fixed; top: 0; right: -100%; width: 70%; height: 100vh; background: rgba(5,5,5,0.98); border-left: 1px solid rgba(204,0,0,0.3); flex-direction: column; justify-content: center; align-items: center; gap: 32px; transition: right 0.4s; }
+      .nav-links.open { right: 0; }
+      .nav-burger { display: flex; }
+      section { padding: 60px 24px; }
+      .about-strip { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
+      .news-grid { grid-template-columns: 1fr; }
+      .news-card.featured { grid-row: auto; }
+      footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 24px; }
+    }
+  
+    /* ── DISCORD BUTONU ── */
+    .discord-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(88,101,242,0.12);
+      border: 1px solid rgba(88,101,242,0.3);
+      color: #7289da;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 8px 16px; cursor: pointer;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+    .discord-btn:hover {
+      background: rgba(88,101,242,0.28);
+      border-color: #7289da;
+      box-shadow: 0 0 16px rgba(88,101,242,0.3);
+      color: #fff;
+    }
+    /* ── DISCORD MODAL ── */
+    .discord-modal {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(0,0,0,0.93);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .discord-modal.open { opacity: 1; pointer-events: all; }
+    .discord-modal-box {
+      background: #0d0d0d;
+      border: 1px solid rgba(204,0,0,0.25);
+      padding: 48px 40px;
+      max-width: 420px; width: 90%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 0 60px rgba(204,0,0,0.12);
+    }
+    .discord-modal-box::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #cc0000, transparent);
+      box-shadow: 0 0 10px rgba(204,0,0,0.6);
+    }
+    .discord-modal-close {
+      position: absolute; top: 12px; right: 14px;
+      background: none; border: none;
+      color: #444; font-size: 1rem; cursor: pointer;
+      transition: color 0.3s;
+    }
+    .discord-modal-close:hover { color: #cc0000; }
+    .discord-modal-question {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      font-weight: 700; color: #f0eded;
+      letter-spacing: 2px; line-height: 1.5;
+      margin-bottom: 28px;
+    }
+    .discord-modal-logo {
+      margin: 0 auto 28px;
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 2px solid rgba(204,0,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(204,0,0,0.2);
+    }
+    .discord-modal-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .discord-logo-fallback {
+      display: none;
+      font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 900;
+      color: #cc0000; text-shadow: 0 0 20px rgba(204,0,0,0.6);
+    }
+    .discord-modal-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(88,101,242,0.12);
+      border: 1px solid rgba(88,101,242,0.4);
+      color: #7289da;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 2px;
+      padding: 14px 28px; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .discord-modal-link:hover {
+      background: rgba(88,101,242,0.28);
+      border-color: #7289da; color: #fff;
+      box-shadow: 0 0 20px rgba(88,101,242,0.3);
+    }
+    /* ── NAV LOGO IMG ── */
+    .nav-logo-img {
+      height: 38px; width: auto; object-fit: contain; display: block;
+      filter: drop-shadow(0 0 8px rgba(204,0,0,0.45));
+      transition: filter 0.3s;
+    }
+    .nav-logo:hover .nav-logo-img { filter: drop-shadow(0 0 18px rgba(204,0,0,0.8)); }
+    .nav-logo-text {
+      font-family: 'Bebas Neue', cursive; font-size: 1.6rem; color: #ff1a1a;
+      letter-spacing: 4px;
+      text-shadow: 0 0 20px rgba(204,0,0,0.6), 0 0 40px rgba(204,0,0,0.6);
+      text-decoration: none;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- DISCORD MODAL -->
+<div class="discord-modal" id="discordModal">
+  <div class="discord-modal-box">
+    <button class="discord-modal-close" id="discordModalClose">&#10005;</button>
+    <p class="discord-modal-question">Kendine o kadar&nbsp;m&#305; g&uuml;veniyorsun?</p>
+    <div class="discord-modal-logo">
+      <img src="assets/images/logo.png" alt="Reapers of Hell MC"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="discord-logo-fallback">ROH</div>
+    </div>
+    <a href="https://discord.gg/4Ta4mG7s3e" target="_blank" class="discord-modal-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      discord.gg/4Ta4mG7s3e
+    </a>
+  </div>
+</div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <a class="nav-logo" href="index.html"><img src="assets/images/logo.png" alt="ROH MC" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text" style="display:none">ROH·MC</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Ana Sayfa</a></li>
+    <li><a href="hikaye.html">Hikaye</a></li>
+    <li><a href="uyeler.html">Üyeler</a></li>
+    <li><a href="patchler.html">Patchler</a></li>
+    <li><a href="galeri.html">Galeri</a></li>
+  </ul>
+  <button class="discord-btn" id="discordBtn" title="Discord Sunucusu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+    <span>Discord</span>
+  </button>
+  <div class="nav-burger"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-scanlines"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">// FiveM Roleplay &mdash; Los Santos Chapter</p>
+    <h1 class="hero-title">
+      <span class="glitch" data-text="REAPERS">REAPERS</span>
+      <span class="red-word">OF HELL</span>
+    </h1>
+    <p class="hero-subtitle">Motorcycle Club</p>
+    <div class="hero-divider"></div>
+    <p class="hero-slogan">Ride Together. Die Together. No Mercy.</p>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Asagi Kaydır</span>
+  </div>
+</section>
+
+<div class="manifesto reveal">
+  <div class="manifesto-content">
+    <p>"CEHENNEMDEN GELİYORUZ &mdash; VE CEHENNEMDE KALACAĞIZ"</p>
+  </div>
+</div>
+
+<div class="about-strip reveal">
+  <div class="about-text">
+    <p class="section-label">// Kimiz Biz</p>
+    <h2 class="section-title">SOKAKLAR<br/><span>BİZİM</span></h2>
+    <p>Reapers of Hell MC, Los Santos'un karanlık sokaklarında doğdu. Güç, sadakat ve sınırsız özgürlük üzerine kurulu bu kulüp, zayıflara yer vermez.</p>
+    <p>FiveM RP evreninin en <strong>tehlikeli</strong> ve en <strong>örgütlü</strong> illegal motosiklet kulübüyüz. Rakiplerimiz bilir &mdash; Reapers gelince, herkes çekilir.</p>
+    <div class="about-ooc">
+      <span class="about-ooc-label">// OOC Notu</span>
+      <p>Yakın zamanda belirli sunucularda yeni charter açma planımız var. Bu nedenle üye alımı her zaman aktiftir &mdash; güçlü ve disiplinli isimler arıyoruz.</p>
+    </div>
+  </div>
+  <div class="about-stats">
+    <div class="stat-box">
+      <span class="stat-num" id="cnt-members">0</span>
+      <span class="stat-label">Aktif Üye</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num" id="cnt-rides">0</span>
+      <span class="stat-label">Tamamlanan Operasyon</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num" id="cnt-chapters">0</span>
+      <span class="stat-label">Chapter</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num" id="cnt-years">0</span>
+      <span class="stat-label">Yıldır Aktif</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="news-section">
+    <div class="reveal">
+      <p class="section-label">// Son Haberler</p>
+      <h2 class="section-title">DUYURU<span>LAR</span></h2>
+    </div>
+    <div class="news-grid reveal">
+      <div class="news-card featured">
+        <span class="news-tag">Önemli</span>
+        <p class="news-date">21.02.2026</p>
+        <h3 class="news-title">Yeni Sezon Başlıyor &mdash; Tüm Üyeler Toplantıya Çağrılıyor</h3>
+        <p class="news-excerpt">Bu sezon Los Santos'ta büyük değişiklikler geliyor. Liderlik, yeni operasyon planlarını ve kulüp kurallarını tüm üyelerle paylaşacak. Yoklaması olmayan üyelerin rankı düşürülecektir.</p>
+        <a href="#" class="news-read-more">Devamini Oku &rarr;</a>
+      </div>
+      <div class="news-card">
+        <span class="news-tag">Alım</span>
+        <p class="news-date">19.02.2026</p>
+        <h3 class="news-title">Prospect Başvuruları Açıldı</h3>
+        <p class="news-excerpt">Yeni prospect arayışındayız. Şartlar için liderlikle iletişime geç.</p>
+        <a href="#" class="news-read-more">Devamini Oku &rarr;</a>
+      </div>
+      <div class="news-card">
+        <span class="news-tag">Operasyon</span>
+        <p class="news-date">17.02.2026</p>
+        <h3 class="news-title">Kuzey Bölgesi Temizlendi</h3>
+        <p class="news-excerpt">Geçen hafta gerçekleştirilen operasyon başarıyla tamamlandı. Ekip kayıpsız döndü.</p>
+        <a href="#" class="news-read-more">Devamini Oku &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="footer-logo" href="index.html">REAPERS OF HELL</a>
+  <div class="footer-text">
+    &copy; 2026 Reapers of Hell MC &mdash; FiveM RP<br/>
+    Bu bir roleplay sitesidir. Gerçek bir örgütle ilgisi yoktur.
+  </div>
+</footer>
+
+<script>
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  const particles = [];
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+  for (let i = 0; i < 80; i++) { particles.push({ x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight, r: Math.random()*1.2+0.3, vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3, opacity: Math.random()*0.5+0.1 }); }
+  function drawParticles() {
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p => { ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=`rgba(204,0,0,${p.opacity})`; ctx.fill(); p.x+=p.vx; p.y+=p.vy; if(p.x<0)p.x=W; if(p.x>W)p.x=0; if(p.y<0)p.y=H; if(p.y>H)p.y=0; });
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+  function countUp(el, target, suffix='') { let c=0; const step=Math.ceil(target/50); const iv=setInterval(()=>{ c=Math.min(c+step,target); el.textContent=c+suffix; if(c>=target) clearInterval(iv); },30); }
+  const so = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting){ countUp(document.getElementById('cnt-members'),12,'+'); countUp(document.getElementById('cnt-rides'),47); countUp(document.getElementById('cnt-chapters'),1); countUp(document.getElementById('cnt-years'),2); so.disconnect(); } }),{threshold:0.3});
+  so.observe(document.querySelector('.about-stats'));
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+  const burger = document.querySelector('.nav-burger');
+  const navLinks = document.querySelector('.nav-links');
+  if(burger){ burger.addEventListener('click', ()=>navLinks.classList.toggle('open')); navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open'))); }
+
+  // DISCORD MODAL
+  (function(){
+    var btn = document.getElementById('discordBtn');
+    var modal = document.getElementById('discordModal');
+    var closeBtn = document.getElementById('discordModalClose');
+    if(!btn||!modal) return;
+    btn.addEventListener('click', function(){ modal.classList.add('open'); });
+    closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); });
+    modal.addEventListener('click', function(e){ if(e.target===modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') modal.classList.remove('open'); });
+  })();
+
+</script>
+</body>
+</html>
